@@ -31,13 +31,15 @@ const groups: [ReactNode, string[]][] = [
 
 const work = [
   { id: 'rental', film: true, live: 'https://zakariaouali.github.io/car-rental-demo/', stack: ['React', 'TypeScript', 'CSS3'] },
+  { id: 'trip', film: true, live: 'https://zakariaouali.github.io/excursions-demo/', stack: ['React', 'TypeScript', 'CSS3'] },
+  { id: 'quad', film: true, live: 'https://zakariaouali.github.io/quad-tours-demo/', stack: ['React', 'TypeScript', 'CSS3'] },
   { id: 'martisana', live: 'https://martisana.com', stack: ['Next.js', 'TypeScript', 'Laravel', 'Tailwind', 'MySQL', 'Docker'] },
   { id: 'ibk', live: 'https://www.ibkbakery.com', stack: ['React', 'Laravel', 'Tailwind', 'MySQL'] },
   { id: 'clinic', live: 'https://zakariaouali.github.io/DrDouggouj/', code: 'https://github.com/zakariaouali/DrDouggouj', stack: ['React', 'Laravel', 'MySQL'] },
   { id: 'terraya', code: 'https://github.com/zakariaouali/TERRAYA', stack: ['Next.js', 'TypeScript', 'Tailwind', 'Prisma', 'MySQL'] },
   { id: 'yesged', live: 'https://zakariaouali.github.io/YesGed-Page/', code: 'https://github.com/zakariaouali/YesGed-Page', stack: ['Vue.js', 'Laravel', 'Tailwind', 'MySQL'] },
   { id: 'money', code: 'https://github.com/zakariaouali/Budget', stack: ['React', 'Laravel', 'Tailwind', 'MySQL'] },
-] as { id: 'rental' | 'martisana' | 'ibk' | 'clinic' | 'terraya' | 'yesged' | 'money'; film?: boolean; live?: string; code?: string; stack: string[] }[]
+] as { id: 'rental' | 'trip' | 'quad' | 'martisana' | 'ibk' | 'clinic' | 'terraya' | 'yesged' | 'money'; film?: boolean; live?: string; code?: string; stack: string[] }[]
 
 const isLang = (v: string | null | undefined): v is Lang => v === 'fr' || v === 'en' || v === 'ar'
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -206,9 +208,9 @@ export default function App() {
           <Title of={u.work} />
           <p className="sub" data-reveal>{u.workText}</p>
           <div className="projects">
-            {work.map((p, i) => {
+            {work.map((p) => {
               const x = describe(p.id)
-              const big = i < 2 || i === 4
+              const big = p.id === 'rental' || p.id === 'martisana' || p.id === 'terraya'
               return (
                 <div key={p.id} className={big ? 'cell big' : 'cell'} data-reveal>
                   <Tilt className="card project" max={big ? 2.5 : 4}>

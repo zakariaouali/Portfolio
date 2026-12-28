@@ -31,7 +31,7 @@ interface Content {
   hero: { title: string; text: string; whatsapp: string; work: string; alt: string }
   hello: string
   work: { title: string; visit: string; code: string; shot: string }
-  projects: Record<'rental' | 'martisana' | 'ibk' | 'terraya' | 'clinic', Project>
+  projects: Record<'rental' | 'trip' | 'quad' | 'martisana' | 'ibk' | 'terraya' | 'clinic', Project>
   more: { title: string; items: { name: string; text: string; href: string }[] }
   prices: {
     title: string
@@ -72,6 +72,18 @@ export const content: Record<Lang, Content> = {
         kind: 'Démo à essayer, pour les agences',
         text: 'Le client choisit sa voiture et ses dates, puis envoie sa demande sur WhatsApp. L’agence confirme d’un geste depuis son espace.',
         points: ['Filtres par prix, marque et équipement', 'Planning, voitures et photos gérés par l’agence', 'Photos avant et après, comparées au retour'],
+      },
+      trip: {
+        title: 'Excursions',
+        kind: 'Démo à essayer, pour les agences d’excursions',
+        text: 'Le client compose sa journée, du ballon au lever du soleil au dîner sous les étoiles, puis envoie une seule demande sur WhatsApp. L’agence suit les places de chaque départ.',
+        points: [],
+      },
+      quad: {
+        title: 'Quad et buggy',
+        kind: 'Démo à essayer, pour les loueurs de quads',
+        text: 'Le client choisit sa sortie, son heure et son groupe. Le site compte les machines libres et bloque les départs complets.',
+        points: [],
       },
       martisana: {
         title: 'Martisana',
@@ -170,6 +182,18 @@ export const content: Record<Lang, Content> = {
         text: 'Clients pick a car and dates, then send the request on WhatsApp. The agency confirms with one tap from its own area.',
         points: ['Filters by price, make and equipment', 'Schedule, cars and photos run by the agency', 'Pickup and return photos, compared side by side'],
       },
+      trip: {
+        title: 'Excursions',
+        kind: 'A demo to try, made for tour agencies',
+        text: 'Clients build their own day, from a sunrise balloon to dinner under the stars, then send one request on WhatsApp. The agency tracks the places left on every departure.',
+        points: [],
+      },
+      quad: {
+        title: 'Quad and buggy',
+        kind: 'A demo to try, made for quad operators',
+        text: 'Clients pick a ride, a time and their group. The site counts the free machines and closes full departures.',
+        points: [],
+      },
       martisana: {
         title: 'Martisana',
         kind: 'Marketplace for Moroccan artisans',
@@ -266,6 +290,18 @@ export const content: Record<Lang, Content> = {
         kind: 'عرض تجريبي لوكالات الكراء',
         text: 'يختار الزبون السيارة والتواريخ ثم يرسل طلبه على واتساب، وتؤكد الوكالة بلمسة واحدة من فضائها.',
         points: ['تصفية حسب السعر والعلامة والتجهيزات', 'جدول وسيارات وصور تديرها الوكالة', 'مقارنة صور الاستلام والإرجاع'],
+      },
+      trip: {
+        title: 'الرحلات',
+        kind: 'عرض تجريبي لوكالات الرحلات',
+        text: 'يركب الزبون يومه بنفسه، من المنطاد عند الشروق إلى العشاء تحت النجوم، ثم يرسل طلبا واحدا على واتساب. وتتابع الوكالة الأماكن المتبقية في كل انطلاقة.',
+        points: [],
+      },
+      quad: {
+        title: 'الكواد والباغي',
+        kind: 'عرض تجريبي لوكالات الكواد',
+        text: 'يختار الزبون الجولة والساعة وعدد الأشخاص، ويحسب الموقع الآليات المتاحة ويغلق الانطلاقات الممتلئة.',
+        points: [],
       },
       martisana: {
         title: 'Martisana',
