@@ -31,7 +31,7 @@ interface Content {
   hero: { title: string; text: string; whatsapp: string; work: string; alt: string }
   hello: string
   work: { title: string; visit: string; code: string; shot: string }
-  projects: Record<'martisana' | 'ibk' | 'terraya' | 'clinic', Project>
+  projects: Record<'rental' | 'martisana' | 'ibk' | 'terraya' | 'clinic', Project>
   more: { title: string; items: { name: string; text: string; href: string }[] }
   prices: {
     title: string
@@ -67,6 +67,12 @@ export const content: Record<Lang, Content> = {
     hello: 'Bonjour Zakaria, j’ai vu votre portfolio et j’aimerais parler d’un site web.',
     work: { title: 'Des sites déjà réalisés', visit: 'Visiter le site', code: 'Voir le code', shot: 'Capture d’écran de' },
     projects: {
+      rental: {
+        title: 'Location de voitures',
+        kind: 'Démo à essayer, pour les agences',
+        text: 'Le client choisit sa voiture et ses dates, puis envoie sa demande sur WhatsApp. L’agence confirme d’un geste depuis son espace.',
+        points: ['Filtres par prix, marque et équipement', 'Planning, voitures et photos gérés par l’agence', 'Photos avant et après, comparées au retour'],
+      },
       martisana: {
         title: 'Martisana',
         kind: 'Place de marché pour artisans marocains',
@@ -158,6 +164,12 @@ export const content: Record<Lang, Content> = {
     hello: 'Hello Zakaria, I saw your portfolio and I’d like to talk about a website.',
     work: { title: 'Sites I’ve built', visit: 'Visit the site', code: 'See the code', shot: 'Screenshot of' },
     projects: {
+      rental: {
+        title: 'Car rental',
+        kind: 'A demo to try, made for rental agencies',
+        text: 'Clients pick a car and dates, then send the request on WhatsApp. The agency confirms with one tap from its own area.',
+        points: ['Filters by price, make and equipment', 'Schedule, cars and photos run by the agency', 'Pickup and return photos, compared side by side'],
+      },
       martisana: {
         title: 'Martisana',
         kind: 'Marketplace for Moroccan artisans',
@@ -249,6 +261,12 @@ export const content: Record<Lang, Content> = {
     hello: 'السلام عليكم زكرياء، رأيت أعمالك وأريد التحدث عن موقع إلكتروني.',
     work: { title: 'مواقع أنجزتها', visit: 'زيارة الموقع', code: 'عرض الكود', shot: 'لقطة شاشة من' },
     projects: {
+      rental: {
+        title: 'كراء السيارات',
+        kind: 'عرض تجريبي لوكالات الكراء',
+        text: 'يختار الزبون السيارة والتواريخ ثم يرسل طلبه على واتساب، وتؤكد الوكالة بلمسة واحدة من فضائها.',
+        points: ['تصفية حسب السعر والعلامة والتجهيزات', 'جدول وسيارات وصور تديرها الوكالة', 'مقارنة صور الاستلام والإرجاع'],
+      },
       martisana: {
         title: 'Martisana',
         kind: 'سوق إلكتروني للحرفيين المغاربة',

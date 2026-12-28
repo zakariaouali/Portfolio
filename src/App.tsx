@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { FiArrowLeft, FiArrowRight, FiAward, FiCode, FiDatabase, FiDownload, FiExternalLink, FiGithub, FiLayout, FiLinkedin, FiMail, FiMapPin, FiMenu, FiPhone, FiTool, FiX } from 'react-icons/fi'
+import { FiArrowLeft, FiArrowRight, FiAward, FiCode, FiDatabase, FiDownload, FiExternalLink, FiGithub, FiLayout, FiLinkedin, FiMail, FiMapPin, FiMenu, FiPhone, FiPlay, FiTool, FiX } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa6'
 import { SiCss, SiDocker, SiGit, SiHtml5, SiJavascript, SiLaravel, SiMongodb, SiMysql, SiNextdotjs, SiPhp, SiPrisma, SiPython, SiReact, SiTailwindcss, SiTypescript, SiVuedotjs } from 'react-icons/si'
 import Builder from './Builder'
@@ -30,13 +30,14 @@ const groups: [ReactNode, string[]][] = [
 ]
 
 const work = [
+  { id: 'rental', film: true, live: 'https://zakariaouali.github.io/car-rental-demo/', stack: ['React', 'TypeScript', 'CSS3'] },
   { id: 'martisana', live: 'https://martisana.com', stack: ['Next.js', 'TypeScript', 'Laravel', 'Tailwind', 'MySQL', 'Docker'] },
   { id: 'ibk', live: 'https://www.ibkbakery.com', stack: ['React', 'Laravel', 'Tailwind', 'MySQL'] },
   { id: 'clinic', live: 'https://zakariaouali.github.io/DrDouggouj/', code: 'https://github.com/zakariaouali/DrDouggouj', stack: ['React', 'Laravel', 'MySQL'] },
   { id: 'terraya', code: 'https://github.com/zakariaouali/TERRAYA', stack: ['Next.js', 'TypeScript', 'Tailwind', 'Prisma', 'MySQL'] },
   { id: 'yesged', live: 'https://zakariaouali.github.io/YesGed-Page/', code: 'https://github.com/zakariaouali/YesGed-Page', stack: ['Vue.js', 'Laravel', 'Tailwind', 'MySQL'] },
   { id: 'money', code: 'https://github.com/zakariaouali/Budget', stack: ['React', 'Laravel', 'Tailwind', 'MySQL'] },
-] as { id: 'martisana' | 'ibk' | 'clinic' | 'terraya' | 'yesged' | 'money'; live?: string; code?: string; stack: string[] }[]
+] as { id: 'rental' | 'martisana' | 'ibk' | 'clinic' | 'terraya' | 'yesged' | 'money'; film?: boolean; live?: string; code?: string; stack: string[] }[]
 
 const isLang = (v: string | null | undefined): v is Lang => v === 'fr' || v === 'en' || v === 'ar'
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -100,6 +101,19 @@ function Count({ to }: { to: number }) {
   return <strong ref={ref}>{n}</strong>
 }
 
+/** Silent preview: loads and plays only while it is on screen. */
+function Teaser({ name, alt }: { name: string; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current!
+    if (calm) return
+    const see = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => { /* the poster stays */ }); else v.pause() }, { threshold: 0.25 })
+    see.observe(v)
+    return () => see.disconnect()
+  }, [])
+  return <video ref={ref} src={`${base}work/${name}-teaser.mp4`} poster={`${base}work/${name}-wide.webp`} width={1600} height={900} muted loop playsInline preload="none" aria-label={alt} />
+}
+
 export default function App() {
   const [lang, setLang] = useState<Lang>(firstLang)
   const [here, setHere] = useState('')
@@ -108,6 +122,8 @@ export default function App() {
   const [name, setName] = useState('')
   const [text, setText] = useState('')
   const box = useRef<HTMLDialogElement>(null)
+  const film = useRef<HTMLDialogElement>(null)
+  const [reel, setReel] = useState('')
   const rail = useRef<HTMLUListElement>(null)
   const t = content[lang]
   const u = ui[lang]
@@ -192,14 +208,14 @@ export default function App() {
           <div className="projects">
             {work.map((p, i) => {
               const x = describe(p.id)
-              const big = i === 0 || i === 3
+              const big = i < 2 || i === 4
               return (
                 <div key={p.id} className={big ? 'cell big' : 'cell'} data-reveal>
                   <Tilt className="card project" max={big ? 2.5 : 4}>
                     <div className="shot">
                       <div className="chrome" aria-hidden><i /><i /><i /></div>
-                      <img src={`${base}work/${p.id}-wide.webp`} width={1600} height={900} alt={`${t.work.shot} ${x.title}`} loading="lazy" />
-                      {big && <img className="handset" src={`${base}work/${p.id}-tall.webp`} width={520} height={827} alt="" loading="lazy" />}
+                      {p.film ? <Teaser name={p.id} alt={`${t.work.shot} ${x.title}`} /> : <img src={`${base}work/${p.id}-wide.webp`} width={1600} height={900} alt={`${t.work.shot} ${x.title}`} loading="lazy" />}
+                      {big && !p.film && <img className="handset" src={`${base}work/${p.id}-tall.webp`} width={520} height={827} alt="" loading="lazy" />}
                     </div>
                     <div className="body">
                       <h3>{x.title}</h3>
@@ -210,7 +226,8 @@ export default function App() {
                         {p.stack.map((k) => <li key={k} style={{ '--c': tech[k][1] } as CSSProperties}>{tech[k][0]}<span>{k}</span></li>)}
                       </ul>
                       <div className="links">
-                        {p.live && <a className="btn full" href={p.live} target="_blank" rel="noreferrer"><FiExternalLink aria-hidden />{u.live}<span className="sr"> {x.title}</span></a>}
+                        {p.film && <button type="button" className="btn full" onClick={() => { setReel(`${base}work/${p.id}-film-${innerHeight > innerWidth ? 'tall' : 'wide'}.mp4`); film.current?.showModal() }}><FiPlay aria-hidden />{u.film}</button>}
+                        {p.live && <a className={p.film ? 'btn' : 'btn full'} href={p.live} target="_blank" rel="noreferrer"><FiExternalLink aria-hidden />{p.film ? u.tryIt : u.live}<span className="sr"> {x.title}</span></a>}
                         {p.code && <a className="btn" href={p.code} target="_blank" rel="noreferrer"><FiGithub aria-hidden />{u.code}<span className="sr"> {x.title}</span></a>}
                       </div>
                     </div>
@@ -327,6 +344,10 @@ export default function App() {
 
       <footer className="wrap"><span>© 2026 Zakaria Ait Ahmad Ouali</span><span>{u.city}</span></footer>
 
+      <dialog ref={film} className="film" aria-label={u.film} onClose={() => setReel('')} onClick={(e) => { if (e.target === e.currentTarget) film.current?.close() }}>
+        {reel && <video src={reel} controls autoPlay playsInline />}
+        <button type="button" onClick={() => film.current?.close()} aria-label={u.close}><FiX aria-hidden /></button>
+      </dialog>
       <dialog ref={box} aria-label={shown.name} onClick={(e) => { if (e.target === e.currentTarget) box.current?.close() }}>
         <div>
           <img src={`${base}certs/${shown.img}.webp`} alt={`${shown.name}, ${shown.by}`} />

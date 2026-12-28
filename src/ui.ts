@@ -23,6 +23,8 @@ interface Ui {
   work: Heading
   workText: string
   live: string
+  film: string
+  tryIt: string
   code: string
   more: string
   yesged: Work
@@ -66,11 +68,12 @@ export const ui: Record<Lang, Ui> = {
     bio: ['I’m an engineering student in Computer Science & Networks with a specialized diploma in Digital Development.', 'I’ve built a live marketplace, a bakery site in Barcelona and a medical appointment platform. I handle the design, the code and the launch.'],
     facts: 'Quick Facts',
     factList: [['Education', 'Engineering Cycle, Computer Science & Networks', 'EMSI, 2025 to present'], ['Latest internship', 'Maghreb Steel', 'Summer 2026'], ['Languages', 'Arabic, French, English', 'All three for work']],
-    stats: [[10, 'certificates'], [6, 'projects shown here'], [3, 'languages'], [2, 'internships']],
+    stats: [[10, 'certificates'], [7, 'projects shown here'], [3, 'languages'], [2, 'internships']],
     skills: ['Skills &', 'Expertise'],
     skillGroups: [['Frontend', 'What visitors see and touch'], ['Backend', 'Accounts, orders, bookings, APIs'], ['Databases', 'Data that stays organised'], ['Tools', 'From code to a live site']],
     work: ['Featured', 'Projects'],
-    workText: 'Real work, from live client sites to full platforms.',
+    workText: 'Live client sites, full platforms and a demo you can try.',
+    film: 'Watch the film', tryIt: 'Try the demo',
     live: 'Live', code: 'Code', more: 'More on GitHub',
     yesged: { title: 'YesGED', kind: 'Internship at Yes to the Net', text: 'A platform where companies store, organise and secure their documents.' },
     money: { title: 'Money Mate', kind: 'Personal finance app', text: 'Income, budgets by envelope, savings goals and alerts in one place.' },
@@ -109,11 +112,12 @@ export const ui: Record<Lang, Ui> = {
     bio: ['Je suis élève ingénieur en informatique et réseaux, avec un diplôme de technicien spécialisé en développement digital.', 'J’ai réalisé une place de marché en ligne, le site d’une pâtisserie à Barcelone et une plateforme de rendez-vous médicaux. Je m’occupe du design, du code et de la mise en ligne.'],
     facts: 'En bref',
     factList: [['Formation', 'Cycle ingénieur, informatique et réseaux', 'EMSI, depuis 2025'], ['Dernier stage', 'Maghreb Steel', 'Été 2026'], ['Langues', 'Arabe, français, anglais', 'Les trois au travail']],
-    stats: [[10, 'certificats'], [6, 'projets présentés ici'], [3, 'langues'], [2, 'stages']],
+    stats: [[10, 'certificats'], [7, 'projets présentés ici'], [3, 'langues'], [2, 'stages']],
     skills: ['Compétences &', 'expertise'],
     skillGroups: [['Frontend', 'Ce que vos visiteurs voient et touchent'], ['Backend', 'Comptes, commandes, réservations, API'], ['Bases de données', 'Des données bien organisées'], ['Outils', 'Du code au site en ligne']],
     work: ['Projets', 'à la une'],
-    workText: 'De vrais projets, du site client en ligne à la plateforme complète.',
+    workText: 'Des sites clients en ligne, des plateformes complètes et une démo à essayer.',
+    film: 'Voir le film', tryIt: 'Essayer la démo',
     live: 'Voir le site', code: 'Code', more: 'Plus sur GitHub',
     yesged: { title: 'YesGED', kind: 'Stage chez Yes to the Net', text: 'Une plateforme où les entreprises rangent, organisent et sécurisent leurs documents.' },
     money: { title: 'Money Mate', kind: 'Application de budget', text: 'Revenus, enveloppes, objectifs d’épargne et alertes au même endroit.' },
@@ -152,11 +156,12 @@ export const ui: Record<Lang, Ui> = {
     bio: ['طالب مهندس في المعلوميات والشبكات، وحاصل على دبلوم تقني متخصص في التطوير الرقمي.', 'أنجزت سوقا إلكترونيا يعمل الآن، وموقعا لمخبزة حلويات في برشلونة، ومنصة لحجز المواعيد الطبية. أتكفل بالتصميم والبرمجة والنشر.'],
     facts: 'باختصار',
     factList: [['الدراسة', 'سلك المهندس، معلوميات وشبكات', 'EMSI، منذ 2025'], ['آخر تدريب', 'Maghreb Steel', 'صيف 2026'], ['اللغات', 'العربية والفرنسية والإنجليزية', 'أعمل بها جميعا']],
-    stats: [[10, 'شهادات'], [6, 'مشاريع معروضة هنا'], [3, 'لغات'], [2, 'تدريبان']],
+    stats: [[10, 'شهادات'], [7, 'مشاريع معروضة هنا'], [3, 'لغات'], [2, 'تدريبان']],
     skills: ['المهارات', 'والخبرة'],
     skillGroups: [['الواجهة', 'ما يراه الزوار ويلمسونه'], ['الخلفية', 'الحسابات والطلبات والحجوزات'], ['قواعد البيانات', 'بيانات منظمة'], ['الأدوات', 'من الكود إلى موقع منشور']],
     work: ['أبرز', 'المشاريع'],
-    workText: 'أعمال حقيقية، من مواقع العملاء إلى المنصات الكاملة.',
+    workText: 'مواقع عملاء على الإنترنت، ومنصات كاملة، وعرض يمكنك تجربته.',
+    film: 'شاهد الفيديو', tryIt: 'جرب العرض',
     live: 'زيارة الموقع', code: 'الكود', more: 'المزيد على GitHub',
     yesged: { title: 'YesGED', kind: 'تدريب في Yes to the Net', text: 'منصة تحفظ فيها الشركات وثائقها وتنظمها وتؤمنها.' },
     money: { title: 'Money Mate', kind: 'تطبيق للميزانية الشخصية', text: 'المداخيل والميزانيات وأهداف الادخار والتنبيهات في مكان واحد.' },
