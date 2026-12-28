@@ -1,6 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { FaWhatsapp } from 'react-icons/fa6'
-import { certificates, content, EMAIL, PHONE, type Lang, type Project } from './content'
+import Builder from './Builder'
+import { builder } from './builder-text'
+import { certificates, content, type Lang } from './content'
+import { wa } from './links'
+import { Wall, type Face, type Glaze } from './wall'
 
 const base = import.meta.env.BASE_URL
 const langs: { id: Lang; label: string; name: string }[] = [
@@ -9,8 +13,15 @@ const langs: { id: Lang; label: string; name: string }[] = [
   { id: 'ar', label: 'ع', name: 'العربية' },
 ]
 
-const wa = (text: string) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`
+const heroGlazes: Glaze[] = [[0.02, 0.33, 0.25], [0.05, 0.22, 0.47], [0.5, 0.1, 0.12], [0.45, 0.27, 0.04]]
+const projects = [
+  { id: 'martisana', href: 'https://martisana.com', live: true, glaze: [0.47, 0.28, 0.05] as Glaze },
+  { id: 'ibk', href: 'https://www.ibkbakery.com', live: true, glaze: [0.55, 0.13, 0.31] as Glaze },
+  { id: 'clinic', href: 'https://zakariaouali.github.io/DrDouggouj/', live: true, glaze: [0.04, 0.31, 0.46] as Glaze },
+  { id: 'terraya', href: 'https://github.com/zakariaouali/TERRAYA', live: false, glaze: [0.4, 0.17, 0.1] as Glaze },
+] as const
 
+const picture = (id: string) => `${base}work/${id}-${innerWidth > 860 ? 'wide' : 'tall'}.webp`
 const isLang = (v: string | null | undefined): v is Lang => v === 'fr' || v === 'en' || v === 'ar'
 
 function firstLang(): Lang {
@@ -24,47 +35,83 @@ function firstLang(): Lang {
   return isLang(browser) ? browser : 'fr'
 }
 
-function Shot({ name, alt, eager }: { name: string; alt: string; eager?: boolean }) {
-  return (
-    <img
-      className="shot"
-      src={`${base}work/${name}-1280.webp`}
-      srcSet={`${base}work/${name}-720.webp 720w, ${base}work/${name}-1280.webp 1280w`}
-      sizes="(max-width: 860px) 92vw, 720px"
-      width={1280}
-      height={720}
-      alt={alt}
-      loading={eager ? 'eager' : 'lazy'}
-    />
-  )
-}
-
-function Details({ p, href, label }: { p: Project; href: string; label: string }) {
-  return (
-    <div className="details">
-      <h3>{p.title}</h3>
-      <p className="kind">{p.kind}</p>
-      <p>{p.text}</p>
-      <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
-      <a className="link" href={href} target="_blank" rel="noreferrer">
-        {label}<span className="sr"> {p.title}</span>
-      </a>
-    </div>
-  )
-}
-
 export default function App() {
   const [lang, setLang] = useState<Lang>(firstLang)
-  const [business, setBusiness] = useState(0)
-  const [need, setNeed] = useState(0)
-  const [name, setName] = useState('')
+  const [active, setActive] = useState(-1)
+  const [flat, setFlat] = useState(false)
+  const [past, setPast] = useState(false)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const stage = useRef<HTMLElement>(null)
+  const wall = useRef<Wall | null>(null)
+  const hero = useRef<Face>({ glaze: heroGlazes[0] })
+  const tint = useRef(0)
   const t = content[lang]
+  const b = builder[lang]
 
   useEffect(() => {
     document.documentElement.lang = lang
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
     document.title = t.title
+    wall.current?.wake()
   }, [lang, t.title])
+
+  useEffect(() => {
+    const seen = new Set<Element>()
+    const watch = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target)
+      wall.current?.wake()
+    })
+    document.querySelectorAll('.glass').forEach((el) => watch.observe(el))
+    wall.current = Wall.create(canvas.current!, hero.current, () => panel.current?.getBoundingClientRect() ?? null, () => seen.size > 0)
+    setFlat(!wall.current)
+    return () => { watch.disconnect(); wall.current?.destroy(); wall.current = null }
+  }, [])
+
+  useEffect(() => {
+    const read = () => {
+      const box = stage.current!.getBoundingClientRect()
+      const step = (box.height - innerHeight) / projects.length
+      const inside = box.top < innerHeight * 0.3 && box.bottom > innerHeight * 0.25
+      setActive(inside ? Math.max(0, Math.min(projects.length - 1, Math.floor(-box.top / step))) : -1)
+      /* The builder and the footer have their own WhatsApp button */
+      const own = [...document.querySelectorAll('#prices, .end')].some((el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.3 })
+      setPast(box.top < 0 && !own)
+    }
+    read()
+    addEventListener('scroll', read, { passive: true })
+    addEventListener('resize', read)
+    return () => { removeEventListener('scroll', read); removeEventListener('resize', read) }
+  }, [])
+
+  useEffect(() => {
+    const w = wall.current
+    if (!w) return
+    if (active < 0) { w.show(hero.current); return }
+    let live = true
+    const p = projects[active]
+    const image = picture(p.id)
+    w.load(image).then(() => {
+      if (!live) return
+      const r = panel.current!.getBoundingClientRect()
+      w.show({ glaze: p.glaze, image }, r.left + r.width / 2, r.top + r.height / 2)
+      if (projects[active + 1]) w.load(picture(projects[active + 1].id))
+    })
+    return () => { live = false }
+  }, [active])
+
+  const goTo = useCallback((i: number) => {
+    const el = stage.current!
+    const step = (el.offsetHeight - innerHeight) / projects.length
+    scrollTo({ top: el.offsetTop + step * (i + 0.5) })
+  }, [])
+
+  const reglaze = (e: PointerEvent) => {
+    if ((e.target as Element).closest('a, button') || active >= 0) return
+    tint.current = (tint.current + 1) % heroGlazes.length
+    hero.current = { glaze: heroGlazes[tint.current] }
+    wall.current?.show(hero.current, e.clientX, e.clientY)
+  }
 
   const pick = (l: Lang) => {
     setLang(l)
@@ -72,166 +119,114 @@ export default function App() {
     try { localStorage.setItem('lang', l) } catch { /* storage can be blocked */ }
   }
 
-  const message = t.contact.message(t.contact.businesses[business], t.contact.needs[need], name.trim())
-  const shot = (p: Project) => `${t.work.shot} ${p.title}`
-  const { martisana, ibk, terraya, clinic } = t.projects
-
   return (
     <>
-      <a className="skip" href="#work">{t.skip}</a>
+      <a className="skip" href="#prices">{t.skip}</a>
+      <canvas ref={canvas} className="wall" aria-hidden hidden={flat} />
 
-      <div className="wall">
-        <header className="bar wrap">
-          <a className="name" href="#top">Zakaria Ouali</a>
-          <nav>
-            <a href="#work">{t.nav.work}</a>
-            <a href="#prices">{t.nav.prices}</a>
-            <a href="#contact">{t.nav.contact}</a>
-          </nav>
-          <div className="langs">
-            {langs.map((l) => (
-              <button key={l.id} type="button" lang={l.id} aria-label={l.name} aria-pressed={lang === l.id} onClick={() => pick(l.id)}>
-                {l.label}
-              </button>
-            ))}
-          </div>
-        </header>
+      <header className="bar">
+        <a className="name" href="#top">Zakaria Ouali</a>
+        <nav>
+          <a href="#work">{t.nav.work}</a>
+          <a href="#prices">{t.nav.prices}</a>
+          <a href="#about">{t.nav.about}</a>
+        </nav>
+        <div className="langs">
+          {langs.map((l) => (
+            <button key={l.id} type="button" lang={l.id} aria-label={l.name} aria-pressed={lang === l.id} onClick={() => pick(l.id)}>{l.label}</button>
+          ))}
+        </div>
+      </header>
 
-        <section className="hero wrap" id="top">
-          <div>
-            <h1>{t.hero.title}</h1>
-            <p className="lead">{t.hero.text}</p>
-            <div className="actions">
-              <a className="btn" href={wa(t.hello)} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden />{t.hero.whatsapp}</a>
-              <a className="quiet" href="#work">{t.hero.work}</a>
-            </div>
+      <section className="hero glass" id="top" onPointerUp={reglaze}>
+        <h1>{t.hero.title}</h1>
+        <div className="hero-foot">
+          <p data-hush>{t.hero.text}</p>
+          <div className="actions">
+            <a className="btn" href={wa(t.hello)} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden />{t.hero.whatsapp}</a>
+            <a className="quiet" href="#work">{t.hero.work}</a>
           </div>
-          <div className="window">
-            <img src={`${base}zakaria.webp`} width={640} height={640} alt={t.hero.alt} />
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <main>
-        <section className="work wrap" id="work">
-          <h2>{t.work.title}</h2>
-
-          <article className="feature">
-            <div className="stage">
-              <Shot name="martisana" alt={shot(martisana)} eager />
-              <img className="phone" src={`${base}work/martisana-phone.webp`} width={440} height={952} alt="" loading="lazy" />
+        <section className="stage glass" id="work" ref={stage} aria-label={t.nav.work}>
+          <div className="stage-in">
+            <div className="panel" ref={panel}>
+              {flat && <img src={picture(projects[Math.max(0, active)].id)} alt="" />}
             </div>
-            <Details p={martisana} href="https://martisana.com" label={t.work.visit} />
-          </article>
-
-          <article className="row">
-            <Shot name="ibk" alt={shot(ibk)} />
-            <Details p={ibk} href="https://www.ibkbakery.com" label={t.work.visit} />
-          </article>
-
-          <article className="row">
-            <div className="pair">
-              <Shot name="doctor" alt={shot(clinic)} />
-              <Shot name="clinic-admin" alt="" />
+            <div className="stories" data-hush>
+              {projects.map((p, i) => {
+                const x = t.projects[p.id]
+                return (
+                  <article key={p.id} data-on={i === Math.max(0, active)} onFocus={() => { if (i !== active) goTo(i) }}>
+                    <h2>{x.title}</h2>
+                    <p className="kind">{x.kind}</p>
+                    <p>{x.text}</p>
+                    <ul>{x.points.map((k) => <li key={k}>{k}</li>)}</ul>
+                    <a className="btn" href={p.href} target="_blank" rel="noreferrer">{p.live ? t.work.visit : t.work.code}<span className="sr"> {x.title}</span></a>
+                  </article>
+                )
+              })}
             </div>
-            <Details p={clinic} href="https://zakariaouali.github.io/DrDouggouj/" label={t.work.visit} />
-          </article>
-
-          <article className="row">
-            <Shot name="terraya" alt={shot(terraya)} />
-            <Details p={terraya} href="https://github.com/zakariaouali/TERRAYA" label={t.work.code} />
-          </article>
-
-          <div className="more">
-            <h3>{t.more.title}</h3>
-            <ul>
-              {t.more.items.map((m) => (
-                <li key={m.name}><a className="link" href={m.href} target="_blank" rel="noreferrer">{m.name}</a><span>{m.text}</span></li>
+            <div className="dots">
+              {projects.map((p, i) => (
+                <button key={p.id} type="button" aria-label={t.projects[p.id].title} aria-current={i === active} onClick={() => goTo(i)}><i /></button>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 
-        <section className="prices" id="prices">
-          <div className="wrap">
-            <h2>{t.prices.title}</h2>
-            <p className="lead">{t.prices.text}</p>
-            <ul className="plans">
-              {t.prices.plans.map((p) => (
-                <li key={p.name}>
-                  <div><h3>{p.name}</h3><p>{p.text}</p></div>
-                  <p className="price">{p.from && <small>{t.prices.from}</small>} <strong>{p.price}</strong> {t.prices.currency}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="care">{t.prices.care}</p>
-          </div>
-        </section>
+        <div className="paper">
+          <Builder lang={lang} />
 
-        <section className="steps wrap">
-          <h2>{t.steps.title}</h2>
-          <ol>
-            {t.steps.items.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.text}</p></li>)}
-          </ol>
-        </section>
+          <section className="steps wrap">
+            <h2>{t.steps.title}</h2>
+            <ol>{t.steps.items.map((s) => <li key={s.name}><i aria-hidden /><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
+          </section>
 
-        <section className="about wrap">
-          <div>
-            <h2>{t.about.title}</h2>
-            {t.about.text.map((p) => <p key={p}>{p}</p>)}
-            <dl>{t.about.jobs.map((j) => <div key={j.when}><dt>{j.when}</dt><dd>{j.what}</dd></div>)}</dl>
-            <details className="certs">
-              <summary>{t.about.certs}</summary>
-              <ul dir="ltr">
-                {certificates.map((c) => (
-                  <li key={c.name}>{c.href ? <a href={c.href} target="_blank" rel="noreferrer">{c.name}</a> : c.name}<span>{c.by}</span></li>
-                ))}
+          <section className="about wrap" id="about">
+            <img className="face" src={`${base}zakaria.webp`} width={640} height={640} alt={t.hero.alt} loading="lazy" />
+            <div className="bio">
+              <h2>{t.about.title}</h2>
+              {t.about.text.map((p) => <p key={p}>{p}</p>)}
+              <dl>{t.about.jobs.map((j) => <div key={j.when}><dt>{j.when}</dt><dd>{j.what}</dd></div>)}</dl>
+              <a className="link" href={`${base}cv.pdf`} target="_blank" rel="noreferrer">{t.about.cv}</a>
+            </div>
+          </section>
+
+          <section className="extra wrap">
+            <div>
+              <h2>{t.faq.title}</h2>
+              {t.faq.items.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            </div>
+            <div>
+              <h2>{t.more.title}</h2>
+              <ul className="more">
+                {t.more.items.map((m) => <li key={m.name}><a href={m.href} target="_blank" rel="noreferrer"><b>{m.name}</b><span>{m.text}</span></a></li>)}
               </ul>
-            </details>
-            <a className="link" href={`${base}cv.pdf`} target="_blank" rel="noreferrer">{t.about.cv}</a>
-          </div>
-          <div>
-            <h2>{t.faq.title}</h2>
-            {t.faq.items.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
-          </div>
-        </section>
-
-        <section className="contact" id="contact">
-          <div className="wrap">
-            <div className="ask">
-              <h2>{t.contact.title}</h2>
-              <p className="lead">{t.contact.text}</p>
-              <fieldset>
-                <legend>{t.contact.business}</legend>
-                {t.contact.businesses.map((b, i) => (
-                  <label key={b}><input type="radio" name="business" checked={business === i} onChange={() => setBusiness(i)} /><span>{b}</span></label>
-                ))}
-              </fieldset>
-              <fieldset>
-                <legend>{t.contact.need}</legend>
-                {t.contact.needs.map((n, i) => (
-                  <label key={n}><input type="radio" name="need" checked={need === i} onChange={() => setNeed(i)} /><span>{n}</span></label>
-                ))}
-              </fieldset>
-              <label className="field">{t.contact.name}
-                <input type="text" autoComplete="name" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
-              </label>
+              <details className="certs">
+                <summary>{t.about.certs}</summary>
+                <ul dir="ltr">
+                  {certificates.map((c) => <li key={c.name}>{c.href ? <a href={c.href} target="_blank" rel="noreferrer">{c.name}</a> : c.name}<span>{c.by}</span></li>)}
+                </ul>
+              </details>
             </div>
-            <div className="send">
-              <h3>{t.contact.preview}</h3>
-              <p className="bubble" aria-live="polite">{message}</p>
-              <a className="btn" href={wa(message)} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden />{t.contact.send}</a>
-              <p className="mail">{t.contact.or} <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-            </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
 
-      <footer className="wrap">
-        <span>Zakaria Ait Ahmad Ouali, Marrakech</span>
-        <a href="https://github.com/zakariaouali" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/zakaria-ait-ahmad-ouali" target="_blank" rel="noreferrer">LinkedIn</a>
+      <footer className="end glass" onPointerUp={reglaze}>
+        <p className="end-title">{b.end}</p>
+        <a className="btn" href={wa(t.hello)} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden />{t.hero.whatsapp}</a>
+        <div className="end-foot" data-hush>
+          <span>Zakaria Ait Ahmad Ouali, Marrakech</span>
+          <a href="https://github.com/zakariaouali" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/zakaria-ait-ahmad-ouali" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
       </footer>
+
+      <a className="float" data-on={past} href={wa(t.hello)} target="_blank" rel="noreferrer" aria-label={t.hero.whatsapp} tabIndex={past ? 0 : -1}><FaWhatsapp aria-hidden /></a>
     </>
   )
 }

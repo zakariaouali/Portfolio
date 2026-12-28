@@ -26,7 +26,7 @@ export interface Project {
 interface Content {
   title: string
   skip: string
-  nav: { work: string; prices: string; contact: string }
+  nav: { work: string; prices: string; about: string }
   hero: { title: string; text: string; whatsapp: string; work: string; alt: string }
   hello: string
   work: { title: string; visit: string; code: string; shot: string }
@@ -43,19 +43,6 @@ interface Content {
   steps: { title: string; items: { name: string; text: string }[] }
   about: { title: string; text: string[]; jobs: { when: string; what: string }[]; certs: string; cv: string }
   faq: { title: string; items: { q: string; a: string }[] }
-  contact: {
-    title: string
-    text: string
-    business: string
-    businesses: string[]
-    need: string
-    needs: string[]
-    name: string
-    preview: string
-    send: string
-    or: string
-    message: (business: string, need: string, name: string) => string
-  }
 }
 
 const links = {
@@ -68,9 +55,9 @@ export const content: Record<Lang, Content> = {
   fr: {
     title: 'Zakaria Ait Ahmad Ouali, développeur web à Marrakech',
     skip: 'Aller au contenu',
-    nav: { work: 'Projets', prices: 'Tarifs', contact: 'Contact' },
+    nav: { work: 'Projets', prices: 'Tarifs', about: 'À propos' },
     hero: {
-      title: 'Un site web qui prend vos réservations et vos commandes.',
+      title: 'Un site qui prend vos réservations.',
       text: 'Je suis Zakaria, développeur web à Marrakech. Je crée des sites pour les entreprises, en français, en arabe et en anglais.',
       whatsapp: 'Écrire sur WhatsApp',
       work: 'Voir mes projets',
@@ -155,26 +142,13 @@ export const content: Record<Lang, Content> = {
         { q: 'Travaillez-vous hors de Marrakech ?', a: 'Oui, partout au Maroc et à l’étranger, par téléphone et en visio.' },
       ],
     },
-    contact: {
-      title: 'Parlez-moi de votre projet',
-      text: 'Choisissez deux réponses, le message s’écrit tout seul.',
-      business: 'Votre activité',
-      businesses: ['Location de voitures', 'Hôtel ou riad', 'Restaurant ou café', 'Cabinet médical', 'Boutique', 'Autre activité'],
-      need: 'Ce qu’il vous faut',
-      needs: ['Un nouveau site', 'Refaire mon site', 'Réservations en ligne', 'Vente en ligne'],
-      name: 'Votre nom (facultatif)',
-      preview: 'Votre message',
-      send: 'Envoyer sur WhatsApp',
-      or: 'Ou par e-mail :',
-      message: (b, n, name) => `Bonjour Zakaria${name ? `, je suis ${name}` : ''}. Mon activité : ${b.toLowerCase()}. Mon besoin : ${n.toLowerCase()}. On peut en parler ?`,
-    },
   },
   en: {
     title: 'Zakaria Ait Ahmad Ouali, web developer in Marrakech',
     skip: 'Skip to content',
-    nav: { work: 'Work', prices: 'Prices', contact: 'Contact' },
+    nav: { work: 'Work', prices: 'Prices', about: 'About' },
     hero: {
-      title: 'A website that takes your bookings and orders.',
+      title: 'A website that takes your bookings.',
       text: 'I’m Zakaria, a web developer in Marrakech. I build websites for businesses in French, Arabic and English.',
       whatsapp: 'Message me on WhatsApp',
       work: 'See my work',
@@ -259,26 +233,13 @@ export const content: Record<Lang, Content> = {
         { q: 'Do you work outside Marrakech?', a: 'Yes, across Morocco and abroad, by phone and video call.' },
       ],
     },
-    contact: {
-      title: 'Tell me about your project',
-      text: 'Pick two answers and the message writes itself.',
-      business: 'Your business',
-      businesses: ['Car rental', 'Hotel or riad', 'Restaurant or café', 'Medical practice', 'Shop', 'Something else'],
-      need: 'What you need',
-      needs: ['A new website', 'Redo my website', 'Online bookings', 'Online sales'],
-      name: 'Your name (optional)',
-      preview: 'Your message',
-      send: 'Send on WhatsApp',
-      or: 'Or by email:',
-      message: (b, n, name) => `Hello Zakaria${name ? `, I’m ${name}` : ''}. My business: ${b.toLowerCase()}. What I need: ${n.toLowerCase()}. Can we talk?`,
-    },
   },
   ar: {
     title: 'زكرياء آيت أحمد والي، مطور مواقع في مراكش',
     skip: 'انتقل إلى المحتوى',
-    nav: { work: 'أعمالي', prices: 'الأسعار', contact: 'تواصل' },
+    nav: { work: 'أعمالي', prices: 'الأسعار', about: 'من أنا' },
     hero: {
-      title: 'موقع إلكتروني يستقبل حجوزاتك وطلباتك.',
+      title: 'موقع يستقبل حجوزاتك.',
       text: 'أنا زكرياء، مطور مواقع في مراكش. أنشئ مواقع للشركات بالعربية والفرنسية والإنجليزية.',
       whatsapp: 'راسلني على واتساب',
       work: 'شاهد أعمالي',
@@ -362,19 +323,6 @@ export const content: Record<Lang, Content> = {
         { q: 'هل يمكن للزبائن الحجز عبر واتساب؟', a: 'نعم. يكتب الموقع الرسالة باختيارات الزبون، وتصلك مباشرة.' },
         { q: 'هل تعمل خارج مراكش؟', a: 'نعم، في كل المغرب وخارجه، عبر الهاتف ومكالمات الفيديو.' },
       ],
-    },
-    contact: {
-      title: 'حدثني عن مشروعك',
-      text: 'اختر جوابين وستُكتب الرسالة وحدها.',
-      business: 'نشاطك',
-      businesses: ['كراء السيارات', 'فندق أو رياض', 'مطعم أو مقهى', 'عيادة طبية', 'متجر', 'نشاط آخر'],
-      need: 'ما تحتاجه',
-      needs: ['موقع جديد', 'تجديد موقعي', 'حجوزات عبر الإنترنت', 'بيع عبر الإنترنت'],
-      name: 'اسمك (اختياري)',
-      preview: 'رسالتك',
-      send: 'إرسال على واتساب',
-      or: 'أو عبر البريد الإلكتروني:',
-      message: (b, n, name) => `السلام عليكم زكرياء${name ? `، أنا ${name}` : ''}. نشاطي: ${b}. ما أحتاجه: ${n}. هل يمكننا التحدث؟`,
     },
   },
 }
