@@ -1,10 +1,11 @@
 import { useState, type CSSProperties } from 'react'
 import { FaBagShopping, FaBed, FaCarSide, FaLocationDot, FaStethoscope, FaUtensils, FaWhatsapp } from 'react-icons/fa6'
 import { builder, trades, type Trade } from './builder-text'
-import { content, EMAIL, type Lang } from './content'
-import { wa } from './links'
+import { content, EMAIL, wa, type Lang } from './content'
+import { ui } from './ui'
 
-const colours = ['#0b6b50', '#93590c', '#ad2f63', '#1d5fa8']
+
+const colours = ['#0077a8', '#0b7a5a', '#b3325f', '#96590a']
 const icons = { cars: FaCarSide, riad: FaBed, food: FaUtensils, clinic: FaStethoscope, shop: FaBagShopping }
 interface Request { id: number; item: number; done: boolean }
 
@@ -28,7 +29,7 @@ export default function Builder({ lang }: { lang: Lang }) {
     <section className="builder" id="prices" style={{ '--pick': colours[colour] } as CSSProperties}>
       <div className="wrap builder-grid">
         <div className="controls">
-          <h2>{t.title}</h2>
+          <h2>{ui[lang].site[0]} <em>{ui[lang].site[1]}</em></h2>
           <p className="lead">{t.text}</p>
 
           <label className="bigfield">

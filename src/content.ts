@@ -2,18 +2,19 @@ export type Lang = 'fr' | 'en' | 'ar'
 
 export const PHONE = '212605689787'
 export const EMAIL = 'oualizakaria5@gmail.com'
+export const wa = (text: string) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`
 
-export const certificates: { name: string; by: string; href?: string }[] = [
-  { name: "Software Design and Project Management", by: "HKUST, Coursera", href: 'https://coursera.org/verify/65ZIW5WNQNYD' },
-  { name: "Using Python to Access Web Data", by: "University of Michigan, Coursera", href: 'https://coursera.org/verify/6UG7M2RTQS8M' },
-  { name: "Interactivity with JavaScript", by: "University of Michigan, Coursera", href: 'https://coursera.org/verify/QRAQORSXQB70' },
-  { name: "The Unix Workbench", by: "Johns Hopkins University, Coursera", href: 'https://coursera.org/verify/5RMFGI65UWRP' },
-  { name: "Programmation orientée objet en C++", by: "EPFL, Coursera", href: 'https://coursera.org/verify/0NJAKLZXSSMY' },
-  { name: "HTML and CSS in depth", by: "Meta" },
-  { name: "Introduction to Web Development", by: "IBM" },
-  { name: "Python Essentials 1", by: "Cisco" },
-  { name: "JavaScript Essentials 1", by: "Cisco" },
-  { name: "SQL for Data Science", by: "Great Learning" },
+export const certificates: { name: string; by: string; img: string; href?: string }[] = [
+  { name: "Software Design and Project Management", by: "HKUST, Coursera", img: 'design', href: 'https://coursera.org/verify/65ZIW5WNQNYD' },
+  { name: "Using Python to Access Web Data", by: "University of Michigan, Coursera", img: 'pyweb', href: 'https://coursera.org/verify/6UG7M2RTQS8M' },
+  { name: "Interactivity with JavaScript", by: "University of Michigan, Coursera", img: 'js', href: 'https://coursera.org/verify/QRAQORSXQB70' },
+  { name: "The Unix Workbench", by: "Johns Hopkins University, Coursera", img: 'unix', href: 'https://coursera.org/verify/5RMFGI65UWRP' },
+  { name: "Programmation orientée objet en C++", by: "EPFL, Coursera", img: 'cpp', href: 'https://coursera.org/verify/0NJAKLZXSSMY' },
+  { name: "HTML and CSS in depth", by: "Meta", img: 'htmlcss' },
+  { name: "Introduction to Web Development", by: "IBM", img: 'webdev' },
+  { name: "Python Essentials 1", by: "Cisco", img: 'pyess' },
+  { name: "JavaScript Essentials 1", by: "Cisco", img: 'jsess' },
+  { name: "SQL for Data Science", by: "Great Learning", img: 'sql' },
 ]
 
 export interface Project {

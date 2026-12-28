@@ -6,7 +6,6 @@ export type Trade = (typeof trades)[number]
 interface TradeText { label: string; line: string; items: [string, string, string]; act: string }
 
 interface BuilderText {
-  title: string
   text: string
   name: string
   trade: string
@@ -27,18 +26,16 @@ interface BuilderText {
   mail: string
   phone: string
   message: (name: string, trade: string, plan: string) => string
-  end: string
 }
 
 export const builder: Record<Lang, BuilderText> = {
   fr: {
-    title: 'Voyez votre site maintenant',
     text: 'Tapez le nom de votre entreprise. Le téléphone se met à jour.',
     name: 'Nom de votre entreprise',
     trade: 'Votre activité',
     plan: 'Votre formule',
     colour: 'Votre couleur',
-    colours: ['Émeraude', 'Ocre', 'Framboise', 'Bleu'],
+    colours: ['Bleu', 'Émeraude', 'Framboise', 'Ocre'],
     sample: 'Votre nom',
     trades: {
       cars: { label: 'Location de voitures', line: 'Votre voiture vous attend à l’aéroport', items: ['Citadine', 'SUV', 'Berline'], act: 'Réserver' },
@@ -59,16 +56,14 @@ export const builder: Record<Lang, BuilderText> = {
     mail: 'Ou par e-mail',
     phone: 'Aperçu de votre site',
     message: (n, t, p) => `Bonjour Zakaria, j’ai essayé votre aperçu${n ? ` pour ${n}` : ''}. Activité : ${t.toLowerCase()}. Formule : ${p.toLowerCase()}. On peut en parler ?`,
-    end: 'On construit le vôtre ?',
   },
   en: {
-    title: 'See your website now',
     text: 'Type your business name and watch the phone change.',
     name: 'Your business name',
     trade: 'What you do',
     plan: 'Your plan',
     colour: 'Your colour',
-    colours: ['Emerald', 'Ochre', 'Raspberry', 'Blue'],
+    colours: ['Blue', 'Emerald', 'Raspberry', 'Ochre'],
     sample: 'Your name',
     trades: {
       cars: { label: 'Car rental', line: 'Your car is waiting at the airport', items: ['City car', 'SUV', 'Saloon'], act: 'Book' },
@@ -89,16 +84,14 @@ export const builder: Record<Lang, BuilderText> = {
     mail: 'Or by email',
     phone: 'Preview of your website',
     message: (n, t, p) => `Hello Zakaria, I tried your preview${n ? ` for ${n}` : ''}. Business: ${t.toLowerCase()}. Plan: ${p.toLowerCase()}. Can we talk?`,
-    end: 'Shall we build yours?',
   },
   ar: {
-    title: 'شاهد موقعك الآن',
     text: 'اكتب اسم نشاطك وشاهد الهاتف يتغير.',
     name: 'اسم نشاطك التجاري',
     trade: 'مجال عملك',
     plan: 'الباقة',
     colour: 'اللون',
-    colours: ['زمردي', 'أصفر ترابي', 'توتي', 'أزرق'],
+    colours: ['أزرق', 'زمردي', 'توتي', 'أصفر ترابي'],
     sample: 'اسم نشاطك',
     trades: {
       cars: { label: 'كراء السيارات', line: 'سيارتك تنتظرك في المطار', items: ['سيارة اقتصادية', 'دفع رباعي', 'سيدان'], act: 'احجز' },
@@ -119,6 +112,5 @@ export const builder: Record<Lang, BuilderText> = {
     mail: 'أو عبر البريد الإلكتروني',
     phone: 'معاينة موقعك',
     message: (n, t, p) => `السلام عليكم زكرياء، جربت معاينة الموقع${n ? ` باسم ${n}` : ''}. النشاط: ${t}. الباقة: ${p}. هل يمكننا التحدث؟`,
-    end: 'هل نبني موقعك؟',
   },
 }

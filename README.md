@@ -2,8 +2,7 @@
 
 Client-facing portfolio in French, English and Arabic. React, TypeScript and Vite.
 
-- Text, prices and links: `src/content.ts`, live website preview text: `src/builder-text.ts`
-- Zellige wall shader: `src/wall.ts`
+- Section text: `src/ui.ts`; projects, prices, questions and certificates: `src/content.ts`; website preview: `src/builder-text.ts`
 - Layout: `src/App.tsx`, styles: `src/styles.css`
 - Screenshots: `public/work`
 
