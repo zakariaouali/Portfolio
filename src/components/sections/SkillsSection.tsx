@@ -153,7 +153,7 @@ const SkillsSection: React.FC = () => {
                 A comprehensive overview of the technologies and methodologies I've mastered to deliver robust, scalable solutions.
               </p>
             </div>
-            <div className="w-16 h-1 bg-gradient-to-r from-neon-blue via-cyan-400 to-transparent mt-8 rounded-full"></div>
+            <div className="w-16 h-1 bg-gradient-to-r from-neon-blue via-cyan-400 to-transparent mt-8 rounded-full hidden sm:block"></div>
           </motion.div>
 
           {/* Skills Categories */}

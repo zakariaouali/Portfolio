@@ -15,6 +15,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
   const navLinks: NavLink[] = [
     { id: 'about', name: 'About' },
@@ -38,8 +39,19 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
       setLastScrollY(currentScrollY);
     };
 
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+      if (window.innerWidth >= 768) {
+        setIsOpen(false);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [lastScrollY]);
 
   const handleNavClick = (sectionId: string) => {
@@ -61,7 +73,10 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
         left: '0',
         right: '0',
         margin: '0 auto',
-        width: 'fit-content',
+        width: isMobile ? 'calc(100% - 20px)' : 'fit-content',
+        maxWidth: isMobile ? 'none' : 'auto',
+        paddingLeft: isMobile ? '10px' : '0',
+        paddingRight: isMobile ? '10px' : '0',
         zIndex: 50,
       }}
     >
@@ -69,13 +84,17 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
       <motion.div
         style={{
           borderRadius: '50px',
-          padding: '12px 24px',
-          background: 'rgba(10, 14, 39, 0.7)',
-          backdropFilter: 'blur(20px)',
-          border: '1px solid rgba(0, 217, 255, 0.2)',
-          boxShadow: '0 8px 32px 0 rgba(0, 217, 255, 0.1)',
+          padding: isMobile ? '8px 16px' : '12px 24px',
+          background: isMobile ? 'transparent' : 'rgba(10, 14, 39, 0.7)',
+          backdropFilter: isMobile ? 'none' : 'blur(20px)',
+          border: isMobile ? 'none' : '1px solid rgba(0, 217, 255, 0.2)',
+          boxShadow: isMobile ? 'none' : '0 8px 32px 0 rgba(0, 217, 255, 0.1)',
+          width: isMobile ? 'auto' : '100%',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
         }}
-        whileHover={{
+        whileHover={isMobile ? {} : {
           boxShadow: '0 12px 40px 0 rgba(0, 217, 255, 0.2)',
           border: '1px solid rgba(0, 217, 255, 0.3)',
         }}
@@ -85,9 +104,10 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           display: 'flex',
           gap: '8px',
           alignItems: 'center',
+          flexGrow: isMobile ? 0 : 1,
         }}>
           {/* Desktop Navigation */}
-          {navLinks.map((link) => (
+          {!isMobile && navLinks.map((link) => (
             <motion.button
               key={link.id}
               onClick={() => handleNavClick(link.id)}
@@ -123,7 +143,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           {/* Mobile Menu Button */}
           <motion.button
             style={{
-              display: 'none',
+              display: isMobile ? 'flex' : 'none',
               alignItems: 'center',
               justifyContent: 'center',
               width: '40px',
@@ -133,7 +153,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               background: 'transparent',
               color: '#00d9ff',
               cursor: 'pointer',
-              marginLeft: '8px',
+              marginLeft: 'auto',
             }}
             onClick={() => setIsOpen(!isOpen)}
             whileHover={{

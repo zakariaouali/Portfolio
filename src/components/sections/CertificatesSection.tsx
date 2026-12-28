@@ -12,52 +12,53 @@ interface Certificate {
 
 const CertificatesSection: React.FC = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
+  const baseUrl = import.meta.env.BASE_URL;
 
   const certificatesData: Certificate[] = [
     {
       title: 'Interactivity with JavaScript',
       issuer: 'University of Michigan',
       issueDate: 'Feb 2025',
-      image: 'public/certificates/js.PNG',
+      image: '/certificates/js.PNG',
     },
     {
       title: 'Introduction à la programmation orientée objet (en C++)',
       issuer: 'École polytechnique fédérale de Lausanne, EPFL',
       issueDate: 'Oct 2025',
-      image: 'public/certificates/c++.PNG',
+      image: '/certificates/c++.PNG',
     },
     {
       title: 'The Unix Workbench',
       issuer: 'United Latino Students Association',
       issueDate: 'Nov 2025',
-      image: 'public/certificates/unix.PNG',
+      image: '/certificates/unix.PNG',
     },
     {
       title: 'SQL for Data Science',
       issuer: 'Great Learning',
-      image: 'public/certificates/sql.PNG',
+      image: '/certificates/sql.PNG',
     },
     {
       title: 'HTML and CSS in depth',
       issuer: 'Meta',
-      image: 'public/certificates/htmlcss.PNG',
+      image: '/certificates/htmlcss.PNG',
     },
     {
       title: 'Introduction to Web Development with HTML, CSS, JavaScript',
       issuer: 'IBM',
-      image: 'public/certificates/htmlcssjs.PNG',
+      image: '/certificates/htmlcssjs.PNG',
     },
     {
       title: 'Python Essentials 1',
       issuer: 'Cisco',
       issueDate: 'Oct 2024',
-      image: 'public/certificates/python.PNG',
+      image: '/certificates/python.PNG',
     },
     {
       title: 'JavaScript Essentials 1',
       issuer: 'Cisco',
       issueDate: 'Sep 2024',
-      image: 'public/certificates/jsCisco.PNG',
+      image: '/certificates/jsCisco.PNG',
     },
   ];
 
@@ -113,7 +114,7 @@ const CertificatesSection: React.FC = () => {
                 Industry-recognized certifications demonstrating continuous learning and expertise across various technologies and platforms.
               </p>
             </div>
-            <div className="w-16 h-1 bg-gradient-to-r from-neon-blue via-cyan-400 to-transparent mt-8 rounded-full"></div>
+            <div className="w-16 h-1 bg-gradient-to-r from-neon-blue via-cyan-400 to-transparent mt-8 rounded-full hidden sm:block"></div>
           </motion.div>
 
           {/* Certificates Grid */}
@@ -169,7 +170,7 @@ const CertificatesSection: React.FC = () => {
                       justifyContent: 'center',
                     }}>
                       <img
-                        src={cert.image}
+                        src={`${baseUrl}${cert.image.replace(/^\//, '')}`}
                         alt={cert.title}
                         style={{
                           width: '100%',

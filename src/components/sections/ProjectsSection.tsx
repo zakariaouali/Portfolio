@@ -70,6 +70,7 @@ const getTechIcon = (tech: string): React.ReactNode => {
 
 const ProjectsSection: React.FC = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
+  const baseUrl = import.meta.env.BASE_URL;
   const [currentImageIndex, setCurrentImageIndex] = useState<Record<number, number>>({});
 
   const getImageIndex = (projectIdx: number): number => {
@@ -273,7 +274,7 @@ const ProjectsSection: React.FC = () => {
                     <motion.img
                       whileHover={{ scale: 1.02 }}
                       transition={{ duration: 0.3, type: 'tween' }}
-                      src={project.images[getImageIndex(idx)]}
+                      src={`${baseUrl}${project.images[getImageIndex(idx)].replace(/^\//, '')}`}
                       alt={`${project.title} screenshot`}
                       style={{
                         position: 'relative',

@@ -4,10 +4,11 @@ import { FiArrowRight, FiDownload, FiMail } from 'react-icons/fi';
 import ParticlesBackground from '../ParticlesBackground';
 
 const HeroSection: React.FC = () => {
+  const baseUrl = import.meta.env.BASE_URL;
 
   const handleDownloadCV = () => {
     const link = document.createElement('a');
-    link.href = '/cv.pdf';
+    link.href = `${baseUrl}cv.pdf`;
     link.download = 'Zakaria-Ait-Ahmad-Ouali-CV.pdf';
     document.body.appendChild(link);
     link.click();
@@ -125,8 +126,8 @@ const HeroSection: React.FC = () => {
         {/* MAIN CONTAINER - FLEX ROW */}
         <div id="hero-main-container" style={{
           display: 'flex',
-          flexDirection: 'row',
-          gap: '60px',
+          flexDirection: window.innerWidth < 768 ? 'column' : 'row',
+          gap: window.innerWidth < 768 ? '40px' : '60px',
           alignItems: 'center',
           justifyContent: 'space-between',
         }}>
@@ -217,10 +218,11 @@ const HeroSection: React.FC = () => {
               variants={itemVariants}
               style={{
                 display: 'flex',
-                gap: '16px',
-                flexWrap: 'wrap',
+                gap: window.innerWidth < 640 ? '12px' : '16px',
+                flexDirection: window.innerWidth < 640 ? 'column' : 'row',
+                flexWrap: window.innerWidth < 640 ? 'nowrap' : 'wrap',
                 paddingTop: '16px',
-                alignItems: 'center',
+                alignItems: window.innerWidth < 640 ? 'stretch' : 'center',
               }}
             >
 
@@ -233,13 +235,13 @@ const HeroSection: React.FC = () => {
                     ?.scrollIntoView({ behavior: 'smooth' })
                 }
                 style={{
-                  padding: '14px 32px',
+                  padding: window.innerWidth < 640 ? '12px 24px' : '14px 32px',
                   background: 'linear-gradient(135deg, #00d9ff 0%, #0099cc 100%)',
                   color: '#0a0e27',
                   border: 'none',
                   borderRadius: '10px',
                   fontWeight: '600',
-                  fontSize: '1rem',
+                  fontSize: window.innerWidth < 640 ? '0.9rem' : '1rem',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
@@ -261,13 +263,13 @@ const HeroSection: React.FC = () => {
                     ?.scrollIntoView({ behavior: 'smooth' })
                 }
                 style={{
-                  padding: '14px 28px',
+                  padding: window.innerWidth < 640 ? '12px 24px' : '14px 28px',
                   border: '2px solid rgba(0, 217, 255, 0.5)',
                   color: '#00d9ff',
                   background: 'rgba(0, 217, 255, 0.05)',
                   borderRadius: '10px',
                   fontWeight: '600',
-                  fontSize: '1rem',
+                  fontSize: window.innerWidth < 640 ? '0.9rem' : '1rem',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
@@ -292,13 +294,13 @@ const HeroSection: React.FC = () => {
                 whileTap={{ scale: 0.98 }}
                 onClick={handleDownloadCV}
                 style={{
-                  padding: '14px 28px',
+                  padding: window.innerWidth < 640 ? '12px 24px' : '14px 28px',
                   border: '2px solid rgba(0, 217, 255, 0.25)',
                   color: 'rgba(0, 217, 255, 0.7)',
                   background: 'transparent',
                   borderRadius: '10px',
                   fontWeight: '600',
-                  fontSize: '1rem',
+                  fontSize: window.innerWidth < 640 ? '0.9rem' : '1rem',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
@@ -389,7 +391,7 @@ const HeroSection: React.FC = () => {
                 transition={{ type: 'spring', stiffness: 300, damping: 25 }}
               >
                 <img
-                  src="public/profile.jpg"
+                  src={`${baseUrl}profile.jpg`}
                   alt="Zakaria Ait Ahmad Ouali"
                   style={{
                     width: '100%',

@@ -66,7 +66,7 @@ const ExperienceSection: React.FC = () => {
             <h2 className="text-4xl md:text-5xl font-bold text-text-light">
               Professional <span className="gradient-text">Experience</span>
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-neon-blue to-neon-blue-dark mt-4"></div>
+            <div className="w-20 h-1 bg-gradient-to-r from-neon-blue to-neon-blue-dark mt-4 hidden sm:block"></div>
           </motion.div>
 
           {/* Experience Timeline */}

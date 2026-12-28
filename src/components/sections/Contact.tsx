@@ -87,7 +87,7 @@ const ContactSection: React.FC = () => {
             <p className="text-text-muted mt-4 text-lg">
               Have a question or want to collaborate? Feel free to reach out!
             </p>
-            <div className="w-20 h-1 bg-gradient-to-r from-neon-blue to-neon-blue-dark mt-4 mx-auto"></div>
+            <div className="w-20 h-1 bg-gradient-to-r from-neon-blue to-neon-blue-dark mt-4 mx-auto hidden sm:block"></div>
           </motion.div>
 
           {/* Contact Grid */}
