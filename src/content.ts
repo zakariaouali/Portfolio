@@ -100,7 +100,7 @@ export const content: Record<Lang, Content> = {
       terraya: {
         title: 'Terraya',
         kind: 'Immobilier de luxe à Marrakech',
-        text: 'Un site de villas et de riads, avec recherche, favoris et demandes de visite. Il n’est pas encore en ligne.',
+        text: 'Un site de villas et de riads, avec recherche, favoris et demandes de visite. Dans la démo, vous essayez aussi le côté agence.',
         points: ['Filtres et comparaison de biens', 'Gestion des biens et des demandes', 'Contact WhatsApp'],
       },
       clinic: {
@@ -209,7 +209,7 @@ export const content: Record<Lang, Content> = {
       terraya: {
         title: 'Terraya',
         kind: 'Luxury real estate in Marrakech',
-        text: 'A site for villas and riads, with search, favourites and viewing requests. It is not online yet.',
+        text: 'A site for villas and riads, with search, favourites and viewing requests. In the demo you can try the agency side too.',
         points: ['Filters and property comparison', 'Property and enquiry management', 'WhatsApp contact'],
       },
       clinic: {
@@ -318,7 +318,7 @@ export const content: Record<Lang, Content> = {
       terraya: {
         title: 'Terraya',
         kind: 'عقارات فاخرة في مراكش',
-        text: 'موقع للفيلات والرياضات، مع البحث والمفضلة وطلبات الزيارة. لم يُنشر بعد.',
+        text: 'موقع للفيلات والرياضات، مع البحث والمفضلة وطلبات الزيارة. في النسخة التجريبية يمكنك أيضا تجربة جهة الوكالة.',
         points: ['تصفية العقارات ومقارنتها', 'إدارة العقارات والطلبات', 'التواصل عبر واتساب'],
       },
       clinic: {
