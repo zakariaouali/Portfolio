@@ -33,10 +33,10 @@ const work = [
   { id: 'rental', film: true, live: 'https://zakariaouali.github.io/car-rental-demo/', stack: ['React', 'TypeScript', 'CSS3'] },
   { id: 'trip', film: true, live: 'https://zakariaouali.github.io/excursions-demo/', stack: ['React', 'TypeScript', 'CSS3'] },
   { id: 'quad', film: true, live: 'https://zakariaouali.github.io/quad-tours-demo/', stack: ['React', 'TypeScript', 'CSS3'] },
+  { id: 'terraya', film: true, live: 'https://zakariaouali.github.io/terraya-demo/', code: 'https://github.com/zakariaouali/TERRAYA', stack: ['Next.js', 'TypeScript', 'Tailwind', 'Prisma', 'MySQL'] },
   { id: 'martisana', live: 'https://martisana.com', stack: ['Next.js', 'TypeScript', 'Laravel', 'Tailwind', 'MySQL', 'Docker'] },
   { id: 'ibk', live: 'https://www.ibkbakery.com', stack: ['React', 'Laravel', 'Tailwind', 'MySQL'] },
   { id: 'clinic', live: 'https://zakariaouali.github.io/DrDouggouj/', code: 'https://github.com/zakariaouali/DrDouggouj', stack: ['React', 'Laravel', 'MySQL'] },
-  { id: 'terraya', live: 'https://zakariaouali.github.io/terraya-demo/', code: 'https://github.com/zakariaouali/TERRAYA', stack: ['Next.js', 'TypeScript', 'Tailwind', 'Prisma', 'MySQL'] },
   { id: 'yesged', live: 'https://zakariaouali.github.io/YesGed-Page/', code: 'https://github.com/zakariaouali/YesGed-Page', stack: ['Vue.js', 'Laravel', 'Tailwind', 'MySQL'] },
   { id: 'money', code: 'https://github.com/zakariaouali/Budget', stack: ['React', 'Laravel', 'Tailwind', 'MySQL'] },
 ] as { id: 'rental' | 'trip' | 'quad' | 'martisana' | 'ibk' | 'clinic' | 'terraya' | 'yesged' | 'money'; film?: boolean; live?: string; code?: string; stack: string[] }[]
@@ -229,7 +229,7 @@ export default function App() {
                       </ul>
                       <div className="links">
                         {p.film && <button type="button" className="btn full" onClick={() => { setReel(`${base}work/${p.id}-film-${innerHeight > innerWidth ? 'tall' : 'wide'}.mp4`); film.current?.showModal() }}><FiPlay aria-hidden />{u.film}</button>}
-                        {p.live && <a className={p.film ? 'btn' : 'btn full'} href={p.live} target="_blank" rel="noreferrer"><FiExternalLink aria-hidden />{p.film || p.id === 'terraya' ? u.tryIt : u.live}<span className="sr"> {x.title}</span></a>}
+                        {p.live && <a className={p.film ? 'btn' : 'btn full'} href={p.live} target="_blank" rel="noreferrer"><FiExternalLink aria-hidden />{p.film ? u.tryIt : u.live}<span className="sr"> {x.title}</span></a>}
                         {p.code && <a className="btn" href={p.code} target="_blank" rel="noreferrer"><FiGithub aria-hidden />{u.code}<span className="sr"> {x.title}</span></a>}
                       </div>
                     </div>
